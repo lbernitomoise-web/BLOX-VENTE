@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comptes Roblox Sécurisés — Livraison Instantanée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #07060a;
+    --black-2: #0f0d13;
+    --red: #d21f2f;
+    --red-2: #8f0f1c;
+    --red-glow: #ff3b4a;
+    --white: #f4f2f0;
+    --grey: #8a8690;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:0.95;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== texture ===== */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== nav ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 6%;
+    background:linear-gradient(180deg, rgba(5,4,7,0.85), transparent);
+  }
+  .logo{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;}
+  .logo span{color:var(--red);}
+  nav a{
+    margin-left:32px;font-size:13px;font-weight:600;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--grey);transition:color .2s;
+  }
+  nav a:hover{color:var(--white);}
+  .nav-cta{
+    display:inline-block;background:var(--red);color:var(--white)!important;
+    padding:10px 20px;border-radius:2px;font-weight:700;
+  }
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    align-items:flex-end;
+    background-image:
+      linear-gradient(180deg, rgba(6,5,8,0.15) 0%, rgba(6,5,8,0.35) 55%, rgba(6,5,8,0.97) 96%),
+      url('hero.png');
+    background-size:cover;
+    background-position:top center;
+  }
+  .hero-inner{
+    width:100%;
+    padding:0 6% 64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:40px;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(210,31,47,0.14);border:1px solid rgba(210,31,47,0.5);
+    padding:7px 14px;border-radius:2px;
+    font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+    color:var(--red-glow);margin-bottom:22px;
+  }
+  .hero-badge::before{content:"";width:6px;height:6px;background:var(--red-glow);border-radius:50%;box-shadow:0 0 8px var(--red-glow);}
+  .hero h1{font-size:clamp(38px,6vw,84px);color:var(--white);}
+  .hero h1 .accent{
+    color:var(--red);
+    -webkit-text-stroke:1px rgba(255,255,255,0.25);
+  }
+  .hero p{max-width:480px;color:#cfcbd2;font-size:16px;line-height:1.6;margin-top:18px;}
+  .scroll-cue{
+    writing-mode:vertical-rl;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--grey);display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue::after{content:"";width:1px;height:50px;background:linear-gradient(var(--grey),transparent);}
+
+  /* diagonal slash divider — echoes the poster's slash accents */
+  .slash-divider{
+    position:relative;height:64px;overflow:hidden;background:var(--black-2);
+  }
+  .slash-divider::before{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(-63deg, var(--red) 0 3px, transparent 3px 46px);
+    opacity:0.5;
+  }
+
+  section{padding:100px 6%;position:relative;}
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+    color:var(--red-glow);margin-bottom:14px;display:block;
+  }
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,46px);color:var(--white);}
+  .section-head p{color:var(--grey);margin-top:14px;font-size:15px;line-height:1.6;}
+
+  /* ===== trust grid ===== */
+  .trust-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .trust-card{
+    background:var(--black);padding:36px 28px;
+    transition:background .25s;
+  }
+  .trust-card:hover{background:var(--black-2);}
+  .trust-num{
+    font-family:'Anton',sans-serif;font-size:13px;color:var(--red);letter-spacing:2px;margin-bottom:18px;display:block;
+  }
+  .trust-card h3{font-family:'Inter',sans-serif;text-transform:none;font-size:18px;font-weight:800;color:var(--white);margin-bottom:8px;}
+  .trust-card p{font-size:14px;color:var(--grey);line-height:1.55;}
+
+  /* ===== catalogue ===== */
+  .catalogue-bg{background:var(--black-2);}
+  .game-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;
+  }
+  .game-card{
+    position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+    background:linear-gradient(160deg,#1a1620,#0c0a0f);
+    display:flex;align-items:flex-end;padding:18px;
+    isolation:isolate;
+  }
+  .game-card::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 55%);
+  }
+  .game-card .tag{
+    position:absolute;top:14px;left:14px;font-size:10px;font-weight:700;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--red-glow);
+    background:rgba(0,0,0,0.5);padding:4px 8px;border-radius:2px;
+  }
+  .game-card h3{font-family:'Inter',sans-serif;text-transform:uppercase;font-size:15px;font-weight:800;letter-spacing:0.5px;}
+  .game-more{
+    display:flex;align-items:center;justify-content:center;
+    border:1px dashed rgba(255,255,255,0.2);border-radius:6px;
+    color:var(--grey);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:1px;
+  }
+
+  /* ===== process ===== */
+  .process-list{display:grid;gap:0;}
+  .process-item{
+    display:grid;grid-template-columns:90px 1fr;gap:24px;
+    padding:30px 0;border-bottom:1px solid rgba(255,255,255,0.08);
+    align-items:start;
+  }
+  .process-item:first-child{border-top:1px solid rgba(255,255,255,0.08);}
+  .process-item .pnum{font-family:'Anton',sans-serif;font-size:34px;color:transparent;-webkit-text-stroke:1px var(--red);}
+  .process-item h3{font-family:'Inter',sans-serif;text-transform:none;font-size:19px;font-weight:800;margin-bottom:6px;color:var(--white);}
+  .process-item p{color:var(--grey);font-size:14.5px;max-width:520px;line-height:1.6;}
+
+  /* ===== CTA ===== */
+  .cta-section{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(210,31,47,0.18), transparent 45%),
+      var(--black);
+    border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;
+  }
+  .cta-section h2{font-size:clamp(30px,5vw,58px);color:var(--white);margin-bottom:16px;}
+  .cta-section p{color:var(--grey);max-width:460px;margin:0 auto 34px;font-size:15px;}
+  .whatsapp-btn{
+    display:inline-flex;align-items:center;gap:14px;
+    background:linear-gradient(135deg, var(--red), var(--red-2));
+    padding:18px 34px;border-radius:4px;
+    font-family:'Anton',sans-serif;font-size:24px;letter-spacing:1px;
+    box-shadow:0 12px 30px -8px rgba(210,31,47,0.6);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -6px rgba(210,31,47,0.75);}
+  .whatsapp-btn svg{width:26px;height:26px;flex-shrink:0;}
+  .trust-marks{
+    display:flex;justify-content:center;gap:36px;margin-top:46px;flex-wrap:wrap;
+  }
+  .trust-marks span{
+    font-size:12.5px;color:var(--grey);font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .trust-marks span::before{content:"✓";color:var(--red-glow);font-weight:800;}
+
+  footer{
+    padding:34px 6%;border-top:1px solid rgba(255,255,255,0.06);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    font-size:12.5px;color:var(--grey);
+  }
+
+  /* ===== order form (réception des commandes) ===== */
+  .order-bg{background:var(--black-2);}
+  .order-wrap{
+    display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start;
+  }
+  .order-side h2{font-size:clamp(28px,4vw,44px);color:var(--white);margin-bottom:16px;}
+  .order-side p{color:var(--grey);font-size:15px;line-height:1.65;max-width:420px;}
+  .order-perks{margin-top:32px;display:grid;gap:16px;}
+  .order-perks li{
+    list-style:none;display:flex;gap:12px;align-items:flex-start;
+    font-size:13.5px;color:#cfcbd2;
+  }
+  .order-perks li::before{content:"✓";color:var(--red-glow);font-weight:800;flex-shrink:0;}
+
+  .order-card{
+    background:var(--black);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:10px;
+    padding:36px;
+    position:relative;
+    overflow:hidden;
+  }
+  .order-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg, var(--red), transparent 70%);
+  }
+  .order-status{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--grey);margin-bottom:24px;
+  }
+  .order-status span{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84;}
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    color:var(--grey);margin-bottom:8px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;background:var(--black-2);border:1px solid rgba(255,255,255,0.12);
+    border-radius:5px;padding:12px 14px;color:var(--white);font-family:'Inter',sans-serif;
+    font-size:14px;outline:none;transition:border-color .2s, background .2s;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:#5c5864;}
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--red);background:#141118;
+  }
+  .field textarea{resize:vertical;min-height:80px;}
+  .radio-group{display:flex;gap:10px;flex-wrap:wrap;}
+  .radio-pill{
+    flex:1;min-width:120px;position:relative;
+  }
+  .radio-pill input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;}
+  .radio-pill span{
+    display:block;text-align:center;padding:12px 10px;border-radius:5px;
+    border:1px solid rgba(255,255,255,0.12);background:var(--black-2);
+    font-size:13px;font-weight:600;color:var(--grey);transition:all .2s;
+  }
+  .radio-pill input:checked + span{
+    border-color:var(--red);background:rgba(210,31,47,0.12);color:var(--white);
+  }
+  .order-submit{
+    width:100%;margin-top:6px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    background:linear-gradient(135deg, var(--red), var(--red-2));
+    border:none;border-radius:6px;padding:16px;
+    font-family:'Anton',sans-serif;font-size:17px;letter-spacing:1px;color:var(--white);
+    cursor:pointer;transition:transform .2s, box-shadow .2s;
+    box-shadow:0 10px 26px -8px rgba(210,31,47,0.55);
+  }
+  .order-submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px -6px rgba(210,31,47,0.7);}
+  .order-submit svg{width:20px;height:20px;}
+  .order-note{
+    margin-top:14px;font-size:12px;color:var(--grey);text-align:center;
+  }
+  .order-confirm{
+    display:none;margin-top:16px;padding:14px 16px;border-radius:6px;
+    background:rgba(61,220,132,0.1);border:1px solid rgba(61,220,132,0.35);
+    color:#8ff0b8;font-size:13px;font-weight:600;
+  }
+  .order-confirm.show{display:block;}
+
+  @media (max-width:820px){
+    .order-wrap{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:760px){
+    .hero-inner{flex-direction:column;align-items:flex-start;gap:22px;}
+    .scroll-cue{display:none;}
+    nav{display:none;}
+    section{padding:70px 6%;}
+    .process-item{grid-template-columns:50px 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="logo">COMPTE<span>ROBLOX</span></div>
+  <nav>
+    <a href="#confiance">Confiance</a>
+    <a href="#catalogue">Jeux</a>
+    <a href="#process">Comment ça marche</a>
+    <a href="#commande">Commander</a>
+    <a class="nav-cta" href="#commande">Passer commande</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">Sécurisés &amp; garantis</span>
+      <h1>Besoin d'un compte <span class="accent">Roblox</span><br>de qualité ?</h1>
+      <p>Comptes vérifiés, livrés instantanément, avec ou sans Robux selon ton choix. Tu es au bon endroit.</p>
+    </div>
+    <div class="scroll-cue">DÉFILER</div>
+  </div>
+</section>
+
+<div class="slash-divider"></div>
+
+<section id="confiance">
+  <div class="section-head">
+    <span class="eyebrow">Pourquoi nous choisir</span>
+    <h2>Nos comptes sont faits pour durer</h2>
+    <p>Chaque compte passe par une vérification avant livraison — pas de surprise, pas de risque de récupération.</p>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card">
+      <span class="trust-num">01</span>
+      <h3>100% sécurisés</h3>
+      <p>Aucun risque de récupération. Le compte t'appartient dès la livraison.</p>
+    </div>
+    <div class="trust-card">
+      <span class="trust-num">02</span>
+      <h3>Vérifiés &amp; testés</h3>
+      <p>Comptes authentiques, contrôlés avant chaque vente.</p>
+    </div>
+    <div class="trust-card">
+      <span class="trust-num">03</span>
+      <h3>Avec ou sans Robux</h3>
+      <p>Choisis la formule qui correspond à ton budget et tes besoins.</p>
+    </div>
+    <div class="trust-card">
+      <span class="trust-num">04</span>
+      <h3>Livraison rapide</h3>
+      <p>Reçois ton compte instantanément après commande.</p>
+    </div>
+    <div class="trust-card">
+      <span class="trust-num">05</span>
+      <h3>Prix abordables</h3>
+      <p>Qualité au meilleur prix, adapté au marché local.</p>
+    </div>
+  </div>
+</section>
+
+<section id="catalogue" class="catalogue-bg">
+  <div class="section-head">
+    <span class="eyebrow">Catalogue</span>
+    <h2>Des comptes pour tous les styles</h2>
+    <p>Quel que soit ton jeu préféré, on a le compte qu'il te faut.</p>
+  </div>
+  <div class="game-grid">
+    <div class="game-card"><span class="tag">Populaire</span><h3>Blox Fruits</h3></div>
+    <div class="game-card"><span class="tag">Familial</span><h3>Adopt Me</h3></div>
+    <div class="game-card"><span class="tag">Simulation</span><h3>Brookhaven</h3></div>
+    <div class="game-card"><span class="tag">Horreur</span><h3>Doors</h3></div>
+    <div class="game-card game-more">Et bien plus encore…</div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-head">
+    <span class="eyebrow">Comment ça marche</span>
+    <h2>De la commande à la livraison</h2>
+  </div>
+  <div class="process-list">
+    <div class="process-item">
+      <span class="pnum">01</span>
+      <div><h3>Contacte-nous sur WhatsApp</h3><p>Dis-nous le jeu et le type de compte que tu recherches (avec ou sans Robux).</p></div>
+    </div>
+    <div class="process-item">
+      <span class="pnum">02</span>
+      <div><h3>Choisis ta formule</h3><p>On te propose les comptes disponibles selon ton budget et tes préférences.</p></div>
+    </div>
+    <div class="process-item">
+      <span class="pnum">03</span>
+      <div><h3>Reçois ton compte instantanément</h3><p>Livraison rapide dès validation, avec les identifiants complets.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="order-bg" id="commande">
+  <div class="order-wrap">
+    <div class="order-side">
+      <span class="eyebrow">Réception des commandes</span>
+      <h2>Passe ta commande directement ici</h2>
+      <p>Remplis le formulaire, on reçoit ta demande instantanément et on te répond sur WhatsApp avec la disponibilité et le prix.</p>
+      <ul class="order-perks">
+        <li>Ta demande arrive formatée et complète, sans aller-retour inutile</li>
+        <li>Traitée dans l'ordre de réception, réponse rapide garantie</li>
+        <li>Aucune donnée bancaire demandée sur le site</li>
+      </ul>
+    </div>
+
+    <form class="order-card" id="orderForm">
+      <span class="order-status"><span></span>Formulaire ouvert — réception active</span>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" placeholder="Ton prénom" required>
+        </div>
+        <div class="field">
+          <label for="whatsapp">Numéro WhatsApp</label>
+          <input type="tel" id="whatsapp" placeholder="90 00 00 00" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="jeu">Jeu souhaité</label>
+        <select id="jeu">
+          <option>Blox Fruits</option>
+          <option>Adopt Me</option>
+          <option>Brookhaven</option>
+          <option>Doors</option>
+          <option>Autre / je précise en message</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Type de compte</label>
+        <div class="radio-group">
+          <label class="radio-pill">
+            <input type="radio" name="type" value="Avec Robux" checked>
+            <span>Avec Robux</span>
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="type" value="Sans Robux">
+            <span>Sans Robux</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="budget">Budget approximatif (FCFA)</label>
+        <input type="text" id="budget" placeholder="Ex : 2000 - 5000">
+      </div>
+
+      <div class="field">
+        <label for="message">Précisions (optionnel)</label>
+        <textarea id="message" placeholder="Niveau souhaité, skins, particularités..."></textarea>
+      </div>
+
+      <button type="submit" class="order-submit">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.42 8.16 8.16 0 0 1 2.41 5.82c0 4.55-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.14.82.84-3.06-.2-.32a8.16 8.16 0 0 1-1.25-4.35c0-4.55 3.7-8.24 8.25-8.24m-4.6 4.72c-.16 0-.42.06-.64.31s-.85.83-.85 2.02.87 2.35 1 2.51c.12.16 1.7 2.72 4.2 3.71 2.08.83 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28s-1.46-.72-1.68-.8c-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.48-.4-.42-.56-.43z"/></svg>
+        Envoyer ma commande
+      </button>
+      <p class="order-note">En envoyant, tu seras redirigé vers WhatsApp avec ta demande déjà rédigée.</p>
+      <div class="order-confirm" id="orderConfirm">Commande transmise ✓ Finalise l'envoi dans WhatsApp pour qu'on la reçoive.</div>
+    </form>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <span class="eyebrow">Pour commander ou plus d'infos</span>
+  <h2>Écris-nous maintenant</h2>
+  <p>Réponse rapide, achat en toute confiance. Profite à fond de Roblox dès aujourd'hui.</p>
+  <a class="whatsapp-btn" href="https://wa.me/22871092230" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2m0 1.67a8.2 8.2 0 0 1 5.83 2.42 8.16 8.16 0 0 1 2.41 5.82c0 4.55-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.14.82.84-3.06-.2-.32a8.16 8.16 0 0 1-1.25-4.35c0-4.55 3.7-8.24 8.25-8.24m-4.6 4.72c-.16 0-.42.06-.64.31s-.85.83-.85 2.02.87 2.35 1 2.51c.12.16 1.7 2.72 4.2 3.71 2.08.83 2.5.66 2.95.62.45-.04 1.46-.6 1.66-1.17.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28s-1.46-.72-1.68-.8c-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.56-1.36-.78-1.86-.2-.48-.4-.42-.56-.43z"/></svg>
+    71 09 22 30
+  </a>
+  <div class="trust-marks">
+    <span>Service rapide</span>
+    <span>Sécurité maximale</span>
+    <span>Satisfaction garantie</span>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Compte Roblox — Lomé, Togo</span>
+  <span>Contact WhatsApp : 71 09 22 30</span>
+</footer>
+
+<script>
+  const orderForm = document.getElementById('orderForm');
+  const orderConfirm = document.getElementById('orderConfirm');
+  const WHATSAPP_NUMBER = '22871092230';
+
+  orderForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const prenom = document.getElementById('prenom').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+    const jeu = document.getElementById('jeu').value;
+    const type = orderForm.querySelector('input[name="type"]:checked').value;
+    const budget = document.getElementById('budget').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if(!prenom || !whatsapp){
+      orderConfirm.textContent = "Merci de renseigner ton prénom et ton numéro WhatsApp.";
+      orderConfirm.classList.add('show');
+      return;
+    }
+
+    const lines = [
+      "Nouvelle commande — Compte Roblox",
+      "Prénom : " + prenom,
+      "Numéro WhatsApp : " + whatsapp,
+      "Jeu : " + jeu,
+      "Type de compte : " + type,
+      budget ? ("Budget : " + budget) : null,
+      message ? ("Précisions : " + message) : null
+    ].filter(Boolean).join("\n");
+
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines);
+
+    orderConfirm.classList.add('show');
+    orderConfirm.textContent = "Commande transmise ✓ Ouverture de WhatsApp pour confirmer l'envoi...";
+
+    window.open(url, '_blank');
+    orderForm.reset();
+  });
+</script>
+
+</body>
+</html>
